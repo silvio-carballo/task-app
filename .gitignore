@@ -76,3 +76,12 @@ lerna-debug.log*
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+
+# Documentation files (keep local only)
+FIREBASE_COST_OPTIMIZATION.md
+FIREBASE_DEPLOYMENT_DETAILS.md
+GITHUB_SECURITY.md
+GITHUB_UPLOAD_GUIDE.md
+PROJECT_SUMMARY.md
+QUICK_COMMANDS.md
