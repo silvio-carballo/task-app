@@ -578,19 +578,11 @@ MIT
 
 ## 👨‍💻 Author
 
-Desarrollado como parte del challenge técnico de FullStack Developer para ATOM.
+Desarrollado por Mirko Bermudez como parte del challenge técnico de FullStack Developer para ATOM.
 
 ---
 
-## 📚 Additional Documentation
 
-- [ARCHITECTURE_ANALYSIS.md](./ARCHITECTURE_ANALYSIS.md) - Detailed architecture review
-- [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) - Step-by-step deployment
-- [PRE_DEPLOYMENT_CHECKLIST.md](./PRE_DEPLOYMENT_CHECKLIST.md) - Pre-deployment checklist
-- [PRODUCTION_OPTIMIZATION.md](./PRODUCTION_OPTIMIZATION.md) - Production optimizations
-- [QUICK_COMMANDS.md](./QUICK_COMMANDS.md) - Command reference
-
----
 
 ## 🎯 Challenge Compliance
 
