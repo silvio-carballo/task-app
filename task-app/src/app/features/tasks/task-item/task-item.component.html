@@ -1,0 +1,39 @@
+<mat-card class="task-card" [class.completed]="task.completed">
+  <mat-card-header>
+    <mat-checkbox 
+      [checked]="task.completed"
+      (change)="onToggleComplete()"
+      class="task-checkbox">
+    </mat-checkbox>
+    <mat-card-title [class.completed-text]="task.completed">
+      {{ task.title }}
+    </mat-card-title>
+    <div class="badges">
+      <span class="priority-badge" [class]="'priority-' + task.priority">
+        {{ task.priority }}
+      </span>
+      <span class="category-badge">
+        {{ task.category }}
+      </span>
+    </div>
+  </mat-card-header>
+  
+  <mat-card-content>
+    <p [class.completed-text]="task.completed">{{ task.description }}</p>
+    <div class="task-meta">
+      <span class="date">{{ task.createdAt | date:'short' }}</span>
+      <span class="status" [class.completed-status]="task.completed">
+        {{ task.completed ? 'Completed' : 'Pending' }}
+      </span>
+    </div>
+  </mat-card-content>
+  
+  <mat-card-actions align="end">
+    <button mat-icon-button (click)="onEdit()" [disabled]="task.completed">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button mat-icon-button color="warn" (click)="onDelete()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>

@@ -1,0 +1,88 @@
+<div class="task-list-container">
+  <mat-toolbar color="primary" class="toolbar">
+    <span class="toolbar-title">My Tasks</span>
+    <span class="spacer"></span>
+    @if (currentUser()) {
+      <span class="user-email">{{ currentUser()!.email }}</span>
+    }
+    <button mat-icon-button (click)="logout()" matTooltip="Logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <div class="content">
+    <div class="header">
+      <h2>Task Management</h2>
+      <button mat-raised-button color="primary" (click)="openCreateDialog()">
+        <mat-icon>add</mat-icon>
+        Add Task
+      </button>
+    </div>
+
+    <div class="filters-section">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Search</mat-label>
+        <input matInput [(ngModel)]="searchText" (keyup.enter)="applyFilters()" placeholder="Search tasks...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Category</mat-label>
+        <mat-select [(ngModel)]="filters.category" (selectionChange)="applyFilters()">
+          <mat-option [value]="undefined">All</mat-option>
+          @for (cat of categories; track cat) {
+            <mat-option [value]="cat">{{ cat | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Priority</mat-label>
+        <mat-select [(ngModel)]="filters.priority" (selectionChange)="applyFilters()">
+          <mat-option [value]="undefined">All</mat-option>
+          @for (p of priorities; track p) {
+            <mat-option [value]="p">{{ p | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Status</mat-label>
+        <mat-select [(ngModel)]="filters.completed" (selectionChange)="applyFilters()">
+          <mat-option [value]="undefined">All</mat-option>
+          <mat-option [value]="false">Pending</mat-option>
+          <mat-option [value]="true">Completed</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button (click)="clearFilters()" class="clear-btn">
+        <mat-icon>clear</mat-icon>
+        Clear
+      </button>
+    </div>
+
+    @if (loading()) {
+      <div class="loading-container">
+        <mat-spinner></mat-spinner>
+      </div>
+    } @else {
+      @if (tasks().length === 0) {
+        <mat-card class="empty-state">
+          <mat-icon>task_alt</mat-icon>
+          <p>No tasks found</p>
+        </mat-card>
+      } @else {
+        <div class="tasks-grid">
+          @for (task of tasks(); track task.id) {
+            <app-task-item
+              [task]="task"
+              (toggleComplete)="toggleComplete(task)"
+              (edit)="openEditDialog(task)"
+              (delete)="deleteTask(task)">
+            </app-task-item>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>
